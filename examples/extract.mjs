@@ -18,7 +18,7 @@ if (!ff.apiKey) {
   console.log('title    :', r.metadata?.title);
   console.log('views    :', r.insights?.views);
   console.log('words    :', r.transcript?.text?.split(/\s+/).length);
-  console.log('frames   :', r.frames?.count);
+  console.log('frames   :', r.frames?.length);
   console.log('on-screen:', r.textOverlay?.find((t) => t.text)?.text ?? '(no text detected)');
   console.log('cost µ   :', r.cost?.totalMicros);
 }
