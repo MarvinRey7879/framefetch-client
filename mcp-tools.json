@@ -1,7 +1,7 @@
 [
   {
     "name": "framefetch_extract",
-    "description": "Extract data from ONE public social-video URL (YouTube incl. Shorts, TikTok, Instagram Reels, Pinterest, Reddit): metadata/insights/transcript/frames/digest/comments/etc — see `fields`. When NOT to use: non-video pages, private/login-walled content, or bulk crawling (one URL per call). Returns one JSON object with only the requested fields + a `cost` block (micro-USD); shapes: https://framefetch.net/docs. Cost scales with what you request (frames/transcript cost more than metadata). No key? POST /v1/keys {email} -> instant key (~100 free calls); or x402 (USDC), no account. Example: {\"url\":\"https://www.youtube.com/watch?v=...\",\"fields\":[\"metadata\",\"transcript\"]}.",
+    "description": "Extract data from ONE public social-video URL (YouTube incl. Shorts, TikTok, Instagram Reels): metadata/insights/transcript/frames/digest/comments/etc — see `fields`. When NOT to use: non-video pages, private/login-walled content, or bulk crawling (one URL per call). Returns one JSON object with only the requested fields + a `cost` block (micro-USD); shapes: https://framefetch.net/docs. Cost scales with what you request (frames/transcript cost more than metadata). No key? POST /v1/keys {email} -> instant key (~100 free calls); or x402 (USDC), no account. Example: {\"url\":\"https://www.youtube.com/watch?v=...\",\"fields\":[\"metadata\",\"transcript\"]}.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -110,7 +110,7 @@
           "type": "string",
           "minLength": 3,
           "maxLength": 500,
-          "description": "Question about the video (3-500 chars); <=500-token answer w/ timestamped quotes, grounded in the transcript (auto-pulled). Never cached; degrades (never charged) if unavailable. Long videos: answer draws on a relevance-selected/sampled subset, not just the head — see response `ask.coverage`. No transcript (e.g. Pinterest): falls back to frames, `based_on`:[\"frames\"]."
+          "description": "Question about the video (3-500 chars); <=500-token answer w/ timestamped quotes, grounded in the transcript (auto-pulled). Never cached; degrades (never charged) if unavailable. Long videos: answer draws on a relevance-selected/sampled subset, not just the head — see response `ask.coverage`. No transcript available: falls back to frames, `based_on`:[\"frames\"]."
         },
         "cache": {
           "type": "boolean",
@@ -128,7 +128,7 @@
   },
   {
     "name": "framefetch_platform_capabilities",
-    "description": "JSON matrix of data types (metadata, insights, transcript, frames, comments) per platform — YouTube (+Shorts), TikTok, Instagram Reels, Pinterest, Reddit. Call before framefetch_extract to confirm support. No input.",
+    "description": "JSON matrix of data types (metadata, insights, transcript, frames, comments) per platform — YouTube (+Shorts), TikTok, Instagram Reels. Call before framefetch_extract to confirm support. No input.",
     "inputSchema": {
       "type": "object",
       "properties": {}

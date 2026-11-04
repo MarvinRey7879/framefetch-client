@@ -1,6 +1,6 @@
 // Type definitions for the FrameFetch client.
 
-export type Platform = 'youtube' | 'tiktok' | 'instagram' | 'pinterest' | 'reddit';
+export type Platform = 'youtube' | 'tiktok' | 'instagram';
 export type Field =
   | 'metadata' | 'insights' | 'transcript' | 'frames' | 'text_overlay'
   | 'digest' | 'audio_digest' | 'structured' | 'comments' | 'comment_sentiment' | 'delta';
@@ -147,7 +147,7 @@ export interface VideoComment {
   reply_count?: number;
 }
 
-/** Up to cap_applied top-level comments (present only when "comments" was requested). YouTube only (Reddit's comment API was deprecated by Reddit 2026-05-28). $0.0045/call flat. */
+/** Up to cap_applied top-level comments (present only when "comments" was requested). YouTube only. $0.0045/call flat. */
 export interface VideoComments {
   items: VideoComment[];
   /** How many comments actually came back (after the cap). */
